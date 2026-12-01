@@ -92,3 +92,50 @@ p a {
 p a:hover {
     text-decoration: underline;
 }
+
+body {
+    padding: 1rem;
+}
+
+.container {
+    width: 100%;
+    max-width: 28rem;
+}
+
+#login-form {
+    width: 100%;
+}
+
+#signup-form {
+    width: 100%;
+    max-width: 32rem;
+    margin: 1rem auto;
+}
+
+.form-box {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+}
+
+@media screen and (max-width: 600px) {
+
+    .form-box {
+        padding: 1.25rem;
+    }
+
+    input {
+        width: 100%;
+        min-height: 44px;
+        font-size: 16px;
+        margin-bottom: 1.25rem;
+    }
+
+    button {
+        min-height: 44px;
+        font-size: 1rem;
+    }
+
+    h2 {
+        font-size: 1.4rem;
+    }
+}

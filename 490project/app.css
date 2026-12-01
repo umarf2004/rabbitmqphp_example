@@ -154,3 +154,239 @@ footer {
 a {
     color: #1b5da8;
 }
+
+.header-brand {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.menu-toggle {
+    display: none;
+}
+
+main,
+.panel,
+.metric,
+.grid > *,
+.flex > * {
+    min-width: 0;
+}
+
+.panel,
+.metric {
+    overflow-wrap: anywhere;
+}
+
+input,
+select,
+textarea,
+button,
+img,
+canvas,
+svg {
+    max-width: 100%;
+}
+
+.chart {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.scroll {
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+.scroll table {
+    min-width: 450px;
+}
+
+pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+@media screen and (max-width: 768px) {
+
+    header {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1rem;
+        padding: 1rem;
+    }
+
+    .header-brand {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.3rem;
+    }
+
+    .header-brand strong {
+        font-size: 1rem;
+    }
+
+    .header-brand small {
+        font-size: 0.75rem;
+    }
+
+    .menu-ready .menu-toggle {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 5px;
+
+        width: 44px;
+        height: 44px;
+        min-width: 44px;
+        padding: 8px;
+
+        background: transparent;
+        border: none;
+        cursor: pointer;
+    }
+
+    .menu-toggle span {
+        display: block;
+        width: 25px;
+        height: 3px;
+        background: white;
+        border-radius: 3px;
+        transition: transform 0.2s ease,
+                    opacity 0.2s ease;
+    }
+
+    .menu-toggle:focus-visible {
+        outline: 2px solid white;
+    }
+
+    .menu-toggle.is-active span:nth-child(1) {
+        transform: translateY(8px) rotate(45deg);
+    }
+
+    .menu-toggle.is-active span:nth-child(2) {
+        opacity: 0;
+    }
+
+    .menu-toggle.is-active span:nth-child(3) {
+        transform: translateY(-8px) rotate(-45deg);
+    }
+
+    #mainNavigation {
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+        padding: 0;
+        background: white;
+    }
+
+    .menu-ready #mainNavigation {
+        display: none;
+    }
+
+    .menu-ready #mainNavigation.is-open {
+        display: flex;
+    }
+
+    #mainNavigation a {
+        display: flex;
+        align-items: center;
+        width: 100%;
+        min-height: 44px;
+        padding: 0.9rem 1.25rem;
+        color: #174b97;
+        background: white;
+        border-bottom: 1px solid #e0e6ee;
+        font-size: 1rem;
+        text-align: left;
+        text-decoration: none;
+    }
+
+    #mainNavigation a:hover,
+    #mainNavigation a:focus-visible {
+        background: #eef3fa;
+    }
+
+    main {
+        margin: 1rem auto;
+        padding: 0 1rem 2rem;
+    }
+
+    .panel {
+        padding: 1rem;
+    }
+
+    .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    h1 {
+        font-size: 1.5rem;
+    }
+}
+
+@media screen and (max-width: 600px) {
+
+    main {
+        margin: 0.75rem auto;
+        padding: 0 0.75rem 2rem;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .flex {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    input:not([type="checkbox"]):not([type="radio"]),
+    select,
+    textarea {
+        width: 100%;
+        min-height: 44px;
+        font-size: 16px;
+    }
+
+    main button {
+        width: 100%;
+        min-height: 44px;
+        font-size: 16px;
+    }
+
+    h1 {
+        font-size: 1.4rem;
+    }
+
+    h2 {
+        font-size: 1.1rem;
+    }
+
+    .metric strong {
+        font-size: 1.3rem;
+    }
+
+    td,
+    th {
+        padding: 0.5rem;
+        font-size: 0.85rem;
+    }
+
+    footer {
+        font-size: 0.8rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .menu-toggle span {
+        transition: none;
+    }
+}

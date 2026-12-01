@@ -49,6 +49,7 @@ function td(value) {
 
 function renderTable(id, columns, rows) {
     const mount = $(id);
+    mount.classList.add('scroll');
     mount.replaceChildren();
 
     if (!Array.isArray(rows) || rows.length === 0) {
