@@ -38,6 +38,25 @@ class rabbitMQServer
 
 	function process_message($msg)
 	{
+		//check if the rabbitmq object is a fanout type exchange	
+		if ($this->exchange_type === "fanout"){
+			//parse the recieved in json into php array	
+			$body = $msg->getBody();
+			$payload = json_decode($body, true);
+			//se t the functions results to saved variable 
+			$saved = call_user_func($this->callback, $payload);
+			if ($saved === true){
+				
+				$this->conn_queue->ack($msg->getDeliveryTag());
+			}
+			
+			else{
+				throw new RuntimeException("Failed to save log"); 
+			}
+
+			return;
+		}
+		
 		// send the ack to clear the item from the queue
 		if ($msg->getRoutingKey() !== "*")
 		{

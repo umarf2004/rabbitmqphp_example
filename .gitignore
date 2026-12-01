@@ -4,6 +4,7 @@ ssh_keys
 
 # Local RabbitMQ credentials
 rabbitmq.local.ini
+logging.local.ini
 
 # Environment secrets
 .env
